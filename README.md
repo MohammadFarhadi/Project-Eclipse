@@ -6,6 +6,12 @@ Through hostile environments, puzzles, and enemies, you must cooperate to surviv
 
 ---
 
+## Play WebGL
+
+[Play Planet Laminia](https://mohammadfarhadi.itch.io/planet-laminia)
+
+---
+
 ## Story
 
 In the aftermath of a failed experiment, planet Laminia became a ruined and toxic wasteland.  
@@ -18,51 +24,52 @@ But Laminia hides secrets — and not everything is what it seems…
 
 ## Features
 
-- **Two distinct player characters**: melee fighter and ranged shooter  
-- **Local co-op mechanics**  
-- **Procedural level chunks**  
-- **Enemy AI**  
-- **Collectibles**  
-- **Story elements**  
-- **Login & save system**  
+- **Two distinct player characters**: melee fighter and ranged shooter
+- **Local co-op mechanics**
+- **Procedural level chunks**
+- **Enemy AI**
+- **Collectibles**
+- **Story elements**
+- **Login & save system**
 
 ---
 
 ## Gameplay Guide
 
-This game is designed for **two players** — you can enjoy it with a friend, sibling, or anyone else.  
+This game is designed for **two players** — you can enjoy it with a friend, sibling, or anyone else.
 
-You can play either:  
-- **Locally** on the same device  
-- **Online** across two devices *(for online play, you must allow access through your firewall)*  
-
----
-
-###  Player 1 (Ranged)
-
-- **Move**: `A / D`  
-- **Jump**: `W`  
-- **Shoot**: `S`  
-- **Interact with objects**: `X`  
-- **Throw light (dark stage only)**: `F`  
-- **Run**: `Left Shift`  
+You can play either:
+- **Locally** on the same device
+- **Online** across two devices *(for online play, you must allow access through your firewall)*
 
 ---
 
-###  Player 2 (Melee)
+### Player 1 (Ranged)
 
-- **Move**: Arrow keys (← / →)  
-- **Jump**: ↑  
-- **Attack**: ↓  
-- **Interact with objects**: `Enter`  
-- **Throw light (dark stage only)**: `Left Alt`  
-- **Dash**: `Right Shift`  
+- **Move**: `A / D`
+- **Jump**: `W`
+- **Shoot**: `S`
+- **Interact with objects**: `X`
+- **Throw light (dark stage only)**: `F`
+- **Run**: `Left Shift`
+
+---
+
+### Player 2 (Melee)
+
+- **Move**: Arrow keys (← / →)
+- **Jump**: ↑
+- **Attack**: ↓
+- **Interact with objects**: `Enter`
+- **Throw light (dark stage only)**: `Left Alt`
+- **Dash**: `Right Shift`
 
 ---
 
- **Tip**: When standing near a shop, press **`B`** to buy items!
+**Tip**: When standing near a shop, press **`B`** to buy items!
 
 ---
+
 ## Screenshots
 
 <p align="center">
@@ -84,6 +91,5 @@ You can play either:
 <p align="center">
   <img width="400" src="https://github.com/user-attachments/assets/e1fd77d4-4500-4268-86a2-292ccab120ba" />
 </p>
-
 
 ---
