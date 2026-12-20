@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 15003, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: New Windows Profile 1
+  m_Name: New Web Profile
   m_EditorClassIdentifier: 
   m_AssetVersion: 1
-  m_BuildTarget: 19
-  m_Subtarget: 2
-  m_PlatformId: 4e3c793746204150860bf175a9a41a05
+  m_BuildTarget: 20
+  m_Subtarget: 0
+  m_PlatformId: 84a3bb9e7420477f885e98145999eb20
   m_PlatformBuildProfile:
-    rid: 3178595936340541510
+    rid: 8465014869178187859
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
@@ -27,9 +27,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/Lobby.unity
   - m_enabled: 1
-    m_path: Assets/Scenes/Starting Scene.unity
-  - m_enabled: 1
     m_path: Assets/Scenes/SelectionScene.unity
+  - m_enabled: 1
+    m_path: Assets/Scenes/Starting Scene.unity
   - m_enabled: 1
     m_path: Assets/Scenes/Level1.unity
   - m_enabled: 1
@@ -54,7 +54,7 @@ MonoBehaviour:
     - line: '|   targetDevice: 2'
     - line: '|   useOnDemandResources: 0'
     - line: '|   accelerometerFrequency: 60'
-    - line: '|   companyName: DefaultCompany'
+    - line: '|   companyName: SBU Game Lab'
     - line: '|   productName: Project Eclipse'
     - line: '|   defaultCursor: {instanceID: 0}'
     - line: '|   cursorHotspot: {x: 0, y: 0}'
@@ -82,8 +82,12 @@ MonoBehaviour:
     - line: '|     y: 0'
     - line: '|     width: 1'
     - line: '|     height: 1'
-    - line: '|   m_SplashScreenLogos: []'
-    - line: '|   m_VirtualRealitySplashScreen: {instanceID: 0}'
+    - line: '|   m_SplashScreenLogos:'
+    - line: '|   - logo: {fileID: 21300000, guid: c92c1169d53d24f1e8c8b4cb26ffe6c8,
+        type: 3}'
+    - line: '|     duration: 2'
+    - line: '|   m_VirtualRealitySplashScreen: {fileID: 2800000, guid: c92c1169d53d24f1e8c8b4cb26ffe6c8,
+        type: 3}'
     - line: '|   m_HolographicTrackingLossScreen: {instanceID: 0}'
     - line: '|   defaultScreenWidth: 1920'
     - line: '|   defaultScreenHeight: 1080'
@@ -125,7 +129,7 @@ MonoBehaviour:
     - line: '|   androidApplicationEntry: 2'
     - line: '|   defaultIsNativeResolution: 1'
     - line: '|   macRetinaSupport: 1'
-    - line: '|   runInBackground: 1'
+    - line: '|   runInBackground: 0'
     - line: '|   muteOtherAudioSources: 0'
     - line: '|   Prepare IOS For Recording: 0'
     - line: '|   Force IOS Speakers When Recording: 0'
@@ -137,7 +141,7 @@ MonoBehaviour:
     - line: '|   bakeCollisionMeshes: 0'
     - line: '|   forceSingleInstance: 0'
     - line: '|   useFlipModelSwapchain: 1'
-    - line: '|   resizableWindow: 0'
+    - line: '|   resizableWindow: 1'
     - line: '|   useMacAppStoreValidation: 0'
     - line: '|   macAppStoreCategory: public.app-category.games'
     - line: '|   gpuSkinning: 0'
@@ -335,43 +339,50 @@ MonoBehaviour:
     - line: '|   - m_BuildTarget: Standalone'
     - line: '|     m_Icons:'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {fileID: 2800000, guid: 656967969a1467047ba62f96cd91d944,
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
         type: 3}'
     - line: '|       m_Width: 1024'
     - line: '|       m_Height: 1024'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 512'
     - line: '|       m_Height: 512'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 256'
     - line: '|       m_Height: 256'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 128'
     - line: '|       m_Height: 128'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 64'
     - line: '|       m_Height: 64'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 48'
     - line: '|       m_Height: 48'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 32'
     - line: '|       m_Height: 32'
     - line: '|       m_Kind: 0'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {instanceID: 0}'
+    - line: '|       m_Icon: {fileID: 2800000, guid: 001bc4a309adf4d93859fc40eceae257,
+        type: 3}'
     - line: '|       m_Width: 16'
     - line: '|       m_Height: 16'
     - line: '|       m_Kind: 0'
@@ -585,7 +596,13 @@ MonoBehaviour:
     - line: '|   m_BuildTargetGroupLightmapSettings: []'
     - line: '|   m_BuildTargetGroupLoadStoreDebugModeSettings: []'
     - line: '|   m_BuildTargetNormalMapEncoding: []'
-    - line: '|   m_BuildTargetDefaultTextureCompressionFormat: []'
+    - line: '|   m_BuildTargetDefaultTextureCompressionFormat:'
+    - line: '|   - serializedVersion: 3'
+    - line: '|     m_BuildTarget: iOS'
+    - line: '|     m_Formats: 03000000'
+    - line: '|   - serializedVersion: 3'
+    - line: '|     m_BuildTarget: WebGL'
+    - line: '|     m_Formats: 05000000'
     - line: '|   playModeTestRunnerEnabled: 0'
     - line: '|   runPlayModeTestAsEditModeTest: 0'
     - line: '|   actionOnDotNetUnhandledException: 1'
@@ -595,7 +612,9 @@ MonoBehaviour:
     - line: '|   enableCrashReportAPI: 0'
     - line: '|   cameraUsageDescription: '
     - line: '|   locationUsageDescription: '
-    - line: '|   microphoneUsageDescription: '
+    - line: '|   microphoneUsageDescription: ''This app requires access to the microphone
+        for voice'
+    - line: '|     chat features. '''
     - line: '|   bluetoothUsageDescription: '
     - line: '|   macOSTargetOSVersion: 11.0'
     - line: '|   switchNMETAOverride: '
@@ -851,7 +870,24 @@ MonoBehaviour:
     - line: '|   webGLWebAssemblyBigInt: 0'
     - line: '|   webGLCloseOnQuit: 0'
     - line: '|   webWasm2023: 0'
-    - line: '|   scriptingDefineSymbols: {}'
+    - line: '|   scriptingDefineSymbols:'
+    - line: '|     Android: DOTWEEN'
+    - line: '|     EmbeddedLinux: DOTWEEN'
+    - line: '|     GameCoreScarlett: DOTWEEN'
+    - line: '|     GameCoreXboxOne: DOTWEEN'
+    - line: '|     LinuxHeadlessSimulation: DOTWEEN'
+    - line: '|     Nintendo Switch: DOTWEEN'
+    - line: '|     PS4: DOTWEEN'
+    - line: '|     PS5: DOTWEEN'
+    - line: '|     QNX: DOTWEEN'
+    - line: '|     ReservedCFE: DOTWEEN'
+    - line: '|     Standalone: DOTWEEN'
+    - line: '|     VisionOS: DOTWEEN'
+    - line: '|     WebGL: DOTWEEN'
+    - line: '|     Windows Store Apps: DOTWEEN'
+    - line: '|     XboxOne: DOTWEEN'
+    - line: '|     iPhone: DOTWEEN'
+    - line: '|     tvOS: DOTWEEN'
     - line: '|   additionalCompilerArguments: {}'
     - line: '|   platformArchitecture: {}'
     - line: '|   scriptingBackend:'
@@ -983,8 +1019,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3178595936340541510
-      type: {class: WindowsPlatformSettings, ns: UnityEditor.WindowsStandalone, asm: UnityEditor.WindowsStandalone.Extensions}
+    - rid: 8465014869178187859
+      type: {class: WebGLPlatformSettings, ns: UnityEditor.WebGL, asm: UnityEditor.WebGL.Extensions}
       data:
         m_Development: 0
         m_ConnectProfiler: 0
@@ -995,11 +1031,9 @@ MonoBehaviour:
         m_ExplicitNullChecks: 0
         m_ExplicitDivideByZeroChecks: 0
         m_ExplicitArrayBoundsChecks: 0
-        m_CompressionType: 0
+        m_CompressionType: -1
         m_InstallInBuildFolder: 0
-        m_WindowsBuildAndRunDeployTarget: 0
-        m_Architecture: 0
-        m_CreateSolution: 0
-        m_CopyPDBFiles: 0
-        m_WindowsDevicePortalAddress: 
-        m_WindowsDevicePortalUsername: 
+        m_CodeOptimization: 0
+        m_WebGLClientBrowserPath: 
+        m_WebGLClientBrowserType: 0
+        m_WebGLTextureSubtarget: 0

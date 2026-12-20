@@ -1,46 +1,60 @@
+
 using UnityEngine;
 using Unity.Netcode;
 using System.Collections;
 
 public class VoiceChatManager : NetworkBehaviour
 {
+    private int sampleRate = 16000;
+
+#if !UNITY_WEBGL
     private AudioClip micClip;
     private string micName;
-    private int sampleRate = 16000;
     private bool isRecording = false;
-
     private int lastSamplePos = 0;
+    private Coroutine recordingCoroutine;
+#endif
 
     public AudioSource audioSource;
 
+#if !UNITY_WEBGL
     void Start()
     {
-        #if UNITY_WEBGL && !UNITY_EDITOR
-            micName = null; // مرورگر خودش دیفالت میکروفون رو می‌گیره
-        #else
-            micName = Microphone.devices.Length > 0 ? Microphone.devices[0] : null;
-        #endif
+        micName = Microphone.devices.Length > 0
+            ? Microphone.devices[0]
+            : null;
     }
+#endif
 
     public void StartRecording()
     {
+#if !UNITY_WEBGL
         if (isRecording) return;
-        StartCoroutine(RequestMicPermission());
-        micClip = Microphone.Start(micName, true, 10, sampleRate);
-        lastSamplePos = 0;
-        isRecording = true;
-        StartCoroutine(RecordAndSend());
-    }
 
+        StartCoroutine(RequestMicPermission());
+#else
+        Debug.LogWarning("Voice chat microphone recording is disabled on WebGL.");
+#endif
+    }
 
     public void StopRecording()
     {
+#if !UNITY_WEBGL
         if (!isRecording) return;
 
-        Microphone.End(micName);
         isRecording = false;
-        StopCoroutine(RecordAndSend());
+
+        if (recordingCoroutine != null)
+        {
+            StopCoroutine(recordingCoroutine);
+            recordingCoroutine = null;
+        }
+
+        Microphone.End(micName);
+#endif
     }
+
+#if !UNITY_WEBGL
 
     private IEnumerator RecordAndSend()
     {
@@ -50,13 +64,12 @@ public class VoiceChatManager : NetworkBehaviour
             int length = pos - lastSamplePos;
 
             if (length < 0)
-            {
-                length += micClip.samples; // چون در حالت loop هست
-            }
+                length += micClip.samples;
 
             if (length > 0)
             {
                 float[] samples = new float[length];
+
                 micClip.GetData(samples, lastSamplePos);
 
                 byte[] byteData = FloatArrayToByteArray(samples);
@@ -73,6 +86,58 @@ public class VoiceChatManager : NetworkBehaviour
         }
     }
 
+    private IEnumerator RequestMicPermission()
+    {
+        yield return Application.RequestUserAuthorization(
+            UserAuthorization.Microphone
+        );
+
+        if (Application.HasUserAuthorization(UserAuthorization.Microphone))
+        {
+            if (Microphone.devices.Length == 0)
+            {
+                Debug.LogError("No microphone detected.");
+                yield break;
+            }
+
+            micClip = Microphone.Start(micName, true, 10, sampleRate);
+
+            if (micClip == null)
+            {
+                Debug.LogError("Failed to start microphone.");
+                yield break;
+            }
+
+            lastSamplePos = 0;
+            isRecording = true;
+
+            recordingCoroutine = StartCoroutine(RecordAndSend());
+        }
+        else
+        {
+            Debug.LogError("Microphone permission denied.");
+        }
+    }
+
+    private byte[] FloatArrayToByteArray(float[] floatArray)
+    {
+        byte[] byteArray = new byte[floatArray.Length * 4];
+
+        for (int i = 0; i < floatArray.Length; i++)
+        {
+            System.Buffer.BlockCopy(
+                System.BitConverter.GetBytes(floatArray[i]),
+                0,
+                byteArray,
+                i * 4,
+                4
+            );
+        }
+
+        return byteArray;
+    }
+
+#endif
 
     [ServerRpc(RequireOwnership = false)]
     void SendVoiceServerRpc(byte[] data)
@@ -90,43 +155,31 @@ public class VoiceChatManager : NetworkBehaviour
         }
 
         float[] samples = ByteArrayToFloatArray(data);
-        AudioClip clip = AudioClip.Create("voice", samples.Length, 1, sampleRate, false);
+
+        AudioClip clip = AudioClip.Create(
+            "voice",
+            samples.Length,
+            1,
+            sampleRate,
+            false
+        );
+
         clip.SetData(samples, 0);
         audioSource.PlayOneShot(clip);
-    }
-    private byte[] FloatArrayToByteArray(float[] floatArray)
-    {
-        var byteArray = new byte[floatArray.Length * 4];
-        for (int i = 0; i < floatArray.Length; i++)
-        {
-            System.Buffer.BlockCopy(System.BitConverter.GetBytes(floatArray[i]), 0, byteArray, i * 4, 4);
-        }
-        return byteArray;
     }
 
     private float[] ByteArrayToFloatArray(byte[] byteArray)
     {
-        var floatArray = new float[byteArray.Length / 4];
+        float[] floatArray = new float[byteArray.Length / 4];
+
         for (int i = 0; i < floatArray.Length; i++)
         {
-            floatArray[i] = System.BitConverter.ToSingle(byteArray, i * 4);
+            floatArray[i] = System.BitConverter.ToSingle(
+                byteArray,
+                i * 4
+            );
         }
+
         return floatArray;
     }
-    private IEnumerator RequestMicPermission()
-    {
-        yield return Application.RequestUserAuthorization(UserAuthorization.Microphone);
-        if (Application.HasUserAuthorization(UserAuthorization.Microphone))
-        {
-            micClip = Microphone.Start(micName, true, 10, sampleRate);
-            lastSamplePos = 0;
-            isRecording = true;
-            StartCoroutine(RecordAndSend());
-        }
-        else
-        {
-            Debug.LogError("Microphone permission denied.");
-        }
-    }
-
 }
