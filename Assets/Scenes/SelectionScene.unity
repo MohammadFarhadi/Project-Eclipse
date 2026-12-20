@@ -1370,18 +1370,6 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -6764512337217443360, guid: dd85325e643fcd0438e92efe577ad18f, type: 3}
-    - target: {fileID: 6349643475925229968, guid: 076f3d981fada774dbda0e16c8ce52c5, type: 3}
-      propertyPath: m_UiScaleMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349643475925229968, guid: 076f3d981fada774dbda0e16c8ce52c5, type: 3}
-      propertyPath: m_ReferenceResolution.x
-      value: 1920
-      objectReference: {fileID: 0}
-    - target: {fileID: 6349643475925229968, guid: 076f3d981fada774dbda0e16c8ce52c5, type: 3}
-      propertyPath: m_ReferenceResolution.y
-      value: 1080
-      objectReference: {fileID: 0}
     - target: {fileID: 6923403619862459696, guid: 076f3d981fada774dbda0e16c8ce52c5, type: 3}
       propertyPath: m_Enabled
       value: 1

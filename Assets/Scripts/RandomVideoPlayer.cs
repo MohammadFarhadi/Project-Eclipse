@@ -11,50 +11,93 @@ public class RandomVideoPlayer : MonoBehaviour
     public float fadeDuration = 1f;          // مدت زمان فید
     public float fadeBeforeEnd = 2f;         // چند ثانیه قبل از پایان ویدیو فید شروع بشه
 
+    private bool isError;
+
     private void Start()
     {
-        // مطمئن شو alpha اولیه درست است
         if (fadeCanvas != null)
-            fadeCanvas.alpha = 0f;  // شفاف باشه اول بازی
+            fadeCanvas.alpha = 0f;
 
+        if (videoPlayer == null)
+            videoPlayer = GetComponent<VideoPlayer>();
+
+        if (videoPlayer == null || videoPaths == null || videoPaths.Length == 0)
+        {
+            Debug.LogWarning("[RandomVideoPlayer] VideoPlayer or videoPaths is not assigned.");
+            return;
+        }
+
+        videoPlayer.playOnAwake = false;
+        videoPlayer.errorReceived += OnVideoError;
         StartCoroutine(PlayRandomVideos());
+    }
+
+    private void OnDestroy()
+    {
+        if (videoPlayer != null)
+            videoPlayer.errorReceived -= OnVideoError;
+    }
+
+    private void OnVideoError(VideoPlayer source, string message)
+    {
+        isError = true;
+        Debug.LogError($"[RandomVideoPlayer] Video error: {message} (url={source.url})");
     }
 
     private IEnumerator PlayRandomVideos()
     {
         while (true)
         {
-            // انتخاب رندوم ویدیو
-            string videoPath = System.IO.Path.Combine(Application.streamingAssetsPath,
-                videoPaths[Random.Range(0, videoPaths.Length)]);
+            isError = false;
+            string selected = videoPaths[Random.Range(0, videoPaths.Length)];
+            string videoPath = WebGLVideoPlayer.BuildStreamingAssetsUrl(selected);
 
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN
-            videoPath = "file:///" + videoPath.Replace("\\", "/");
+            videoPlayer.Stop();
+            videoPlayer.source = VideoSource.Url;
+            videoPlayer.url = videoPath;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // Mute on WebGL so browsers allow autoplay without waiting for a user gesture.
+            videoPlayer.audioOutputMode = VideoAudioOutputMode.None;
 #endif
 
-            videoPlayer.url = videoPath;
-            videoPlayer.Play();
+            videoPlayer.Prepare();
 
-            // صبر کن تا ویدیو آماده شه
-            while (!videoPlayer.isPrepared)
+            float timeout = 15f;
+            float elapsed = 0f;
+            while (!videoPlayer.isPrepared && !isError && elapsed < timeout)
+            {
+                elapsed += Time.unscaledDeltaTime;
                 yield return null;
+            }
 
+            if (isError || !videoPlayer.isPrepared)
+            {
+                yield return new WaitForSeconds(1f);
+                continue;
+            }
+
+            videoPlayer.Play();
             double videoLength = videoPlayer.length;
 
-            // --- شروع ویدیو، شفاف باشه
             if (fadeCanvas != null)
                 fadeCanvas.alpha = 0f;
 
-            // صبر کن تا نزدیک پایان ویدیو
-            float waitTime = Mathf.Max(0f, (float)videoLength - fadeBeforeEnd);
-            yield return new WaitForSeconds(waitTime);
+            if (videoLength > 0.0)
+            {
+                float waitTime = Mathf.Max(0f, (float)videoLength - fadeBeforeEnd);
+                yield return new WaitForSeconds(waitTime);
+            }
+            else
+            {
+                // Fallback for WebGL streams where length may not be reported immediately.
+                while (videoPlayer.isPlaying)
+                    yield return null;
+            }
 
-            // fade-out: از شفاف -> سیاه
             if (fadeCanvas != null)
                 yield return StartCoroutine(Fade(0f, 1f, fadeDuration));
 
-            // 🔹 اینجا دیگر videoPlayer.Stop() حذف شد
-            // و fade-in ویدیوی بعدی بلافاصله بعد از fade-out اجرا میشه
             if (fadeCanvas != null)
                 yield return StartCoroutine(Fade(1f, 0f, fadeDuration));
 

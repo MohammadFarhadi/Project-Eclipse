@@ -10,12 +10,17 @@ public class Symbol : MonoBehaviour
 
     private float switchTimer;
     private TextMeshProUGUI textComponent;
+    private RectTransform canvasRect;
 
     void Awake()
     {
         textComponent = GetComponent<TextMeshProUGUI>();
         switchInterval = Random.Range(0.1f, 0.6f);
         switchTimer = 0f;
+
+        Canvas parentCanvas = GetComponentInParent<Canvas>();
+        if (parentCanvas != null)
+            canvasRect = parentCanvas.GetComponent<RectTransform>();
     }
 
     public void Initialize(float speed, bool isFirst, float opacity)
@@ -31,9 +36,10 @@ public class Symbol : MonoBehaviour
     {
         transform.localPosition += Vector3.down * speed * Time.deltaTime;
 
-        if (transform.localPosition.y < -Screen.height / 2)
+        float halfHeight = (canvasRect != null ? canvasRect.rect.height : 1080f) * 0.5f;
+        if (transform.localPosition.y < -halfHeight)
         {
-            transform.localPosition = new Vector3(transform.localPosition.x, Screen.height / 2, 0);
+            transform.localPosition = new Vector3(transform.localPosition.x, halfHeight, 0);
         }
 
         switchTimer += Time.deltaTime;

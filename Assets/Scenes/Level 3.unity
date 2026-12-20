@@ -6960,18 +6960,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 6695668738364897498, guid: da8317ce2edd14c46b9c72829b6526ca, type: 3}
-      propertyPath: m_UiScaleMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6695668738364897498, guid: da8317ce2edd14c46b9c72829b6526ca, type: 3}
-      propertyPath: m_ReferenceResolution.x
-      value: 1920
-      objectReference: {fileID: 0}
-    - target: {fileID: 6695668738364897498, guid: da8317ce2edd14c46b9c72829b6526ca, type: 3}
-      propertyPath: m_ReferenceResolution.y
-      value: 1080
-      objectReference: {fileID: 0}
     - target: {fileID: 6929972898864609666, guid: da8317ce2edd14c46b9c72829b6526ca, type: 3}
       propertyPath: m_TagString
       value: FadePanel
@@ -7146,18 +7134,6 @@ PrefabInstance:
     - target: {fileID: 2631286546131589491, guid: 4af74d7a8b69bf4468e7b3213c0066ba, type: 3}
       propertyPath: m_HorizontalAlignment
       value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3131535418946765138, guid: 4af74d7a8b69bf4468e7b3213c0066ba, type: 3}
-      propertyPath: m_UiScaleMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3131535418946765138, guid: 4af74d7a8b69bf4468e7b3213c0066ba, type: 3}
-      propertyPath: m_ReferenceResolution.x
-      value: 1920
-      objectReference: {fileID: 0}
-    - target: {fileID: 3131535418946765138, guid: 4af74d7a8b69bf4468e7b3213c0066ba, type: 3}
-      propertyPath: m_ReferenceResolution.y
-      value: 1080
       objectReference: {fileID: 0}
     - target: {fileID: 3597768180930976907, guid: 4af74d7a8b69bf4468e7b3213c0066ba, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -11069,11 +11045,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -20239,18 +20215,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1751619437}
-    - target: {fileID: 4237912966619513112, guid: e0c4d43e1ecdde04aa6f1bd8a4d21580, type: 3}
-      propertyPath: m_UiScaleMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4237912966619513112, guid: e0c4d43e1ecdde04aa6f1bd8a4d21580, type: 3}
-      propertyPath: m_ReferenceResolution.x
-      value: 1920
-      objectReference: {fileID: 0}
-    - target: {fileID: 4237912966619513112, guid: e0c4d43e1ecdde04aa6f1bd8a4d21580, type: 3}
-      propertyPath: m_ReferenceResolution.y
-      value: 1080
-      objectReference: {fileID: 0}
     - target: {fileID: 4900383424817239687, guid: e0c4d43e1ecdde04aa6f1bd8a4d21580, type: 3}
       propertyPath: m_SizeDelta.x
       value: 391.8618
@@ -26805,7 +26769,7 @@ VideoPlayer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139070394}
-  m_Enabled: 1
+  m_Enabled: 0
   m_VideoClip: {fileID: 32900000, guid: a59292a2432c9914eaeef5f87d847f91, type: 3}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
@@ -26828,7 +26792,7 @@ VideoPlayer:
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 00
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 0
   m_WaitForFirstFrame: 1
