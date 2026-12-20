@@ -6,9 +6,11 @@ Through hostile environments, puzzles, and enemies, you must cooperate to surviv
 
 ---
 
-## Play WebGL
+## Planet Laminia on itch.io
 
-[Play Planet Laminia](https://mohammadfarhadi.itch.io/planet-laminia)
+You can also play the WebGL version directly in your browser!
+
+[Play Planet Laminia on itch.io](https://mohammadfarhadi.itch.io/planet-laminia)
 
 ---
 
