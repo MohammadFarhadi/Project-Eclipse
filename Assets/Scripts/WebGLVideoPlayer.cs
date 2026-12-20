@@ -171,6 +171,8 @@ public class WebGLVideoPlayer : MonoBehaviour
             return string.Empty;
 
         string normalized = relativePath.Replace("\\", "/").TrimStart('/');
+
+#if UNITY_WEBGL && !UNITY_EDITOR
         string[] segments = normalized.Split('/');
         StringBuilder encoded = new StringBuilder();
         for (int i = 0; i < segments.Length; i++)
@@ -179,18 +181,17 @@ public class WebGLVideoPlayer : MonoBehaviour
                 encoded.Append('/');
             encoded.Append(Uri.EscapeDataString(segments[i]));
         }
-
-        string basePath = Application.streamingAssetsPath.Replace("\\", "/").TrimEnd('/');
-        string fullPath = basePath + "/" + encoded;
-
-#if UNITY_EDITOR || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_STANDALONE_LINUX
+        return Application.streamingAssetsPath.Replace("\\", "/").TrimEnd('/') + "/" + encoded;
+#elif UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
+        // WindowsMediaFoundation fails on percent-encoded file:/// URLs (e.g. %20 in paths);
+        // pass the raw filesystem path directly.
+        return System.IO.Path.Combine(Application.streamingAssetsPath, normalized).Replace("\\", "/");
+#else
+        string fullPath = Application.streamingAssetsPath.Replace("\\", "/").TrimEnd('/') + "/" + normalized;
         if (!fullPath.Contains("://"))
-        {
-            // Keep Windows drive letter intact (e.g. file:///F:/...) while encoding spaces.
-            fullPath = "file:///" + fullPath.Replace(" ", "%20");
-        }
-#endif
+            fullPath = "file://" + fullPath;
         return fullPath;
+#endif
     }
 
     private static void ClearRenderTexture(RenderTexture rt)
